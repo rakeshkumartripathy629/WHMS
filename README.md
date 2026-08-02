@@ -1,4 +1,4 @@
-# SmartWMS — Smart Warehouse Management System
+# WHMS — Smart Warehouse Management System
 
 A production-ready, enterprise warehouse management system with a REST API, real-time
 socket updates, and a modern web console.
