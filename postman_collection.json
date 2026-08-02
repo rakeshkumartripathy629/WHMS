@@ -1,0 +1,1871 @@
+{
+  "info": {
+    "name": "SmartWMS API",
+    "description": "Complete SmartWMS backend API collection. Base URL http://localhost:5000/api/v1. Set the `accessToken` collection variable after calling POST /auth/login (or copy it from the login response). Public endpoints (health, register, login, refresh, verify, forgot/reset password, OTP) override auth to No Auth. See docs/postman-reference.md for response examples and enums.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "accessToken", "value": "REPLACE_ME" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+          }
+        },
+        {
+          "name": "GET /health/live",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/health/live", "host": ["{{baseUrl}}"], "path": ["health", "live"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST /auth/register",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rakesh Verma\",\n  \"email\": \"rakesh@example.com\",\n  \"password\": \"Secret123\",\n  \"phone\": \"+91 98765 43210\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+          }
+        },
+        {
+          "name": "POST /auth/login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (pm.response.code === 200 && json.data && json.data.accessToken) {",
+                  "  pm.collectionVariables.set('accessToken', json.data.accessToken);",
+                  "  pm.variables.set('accessToken', json.data.accessToken);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"rakesh@example.com\",\n  \"password\": \"Secret123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "POST /auth/refresh",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/refresh", "host": ["{{baseUrl}}"], "path": ["auth", "refresh"] }
+          }
+        },
+        {
+          "name": "POST /auth/logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/logout", "host": ["{{baseUrl}}"], "path": ["auth", "logout"] }
+          }
+        },
+        {
+          "name": "POST /auth/logout-all",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/auth/logout-all", "host": ["{{baseUrl}}"], "path": ["auth", "logout-all"] }
+          }
+        },
+        {
+          "name": "POST /auth/verify-email",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"<token-from-verification-link>\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/verify-email", "host": ["{{baseUrl}}"], "path": ["auth", "verify-email"] }
+          }
+        },
+        {
+          "name": "POST /auth/resend-verification",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"rakesh@example.com\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/resend-verification", "host": ["{{baseUrl}}"], "path": ["auth", "resend-verification"] }
+          }
+        },
+        {
+          "name": "POST /auth/forgot-password",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"rakesh@example.com\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/forgot-password", "host": ["{{baseUrl}}"], "path": ["auth", "forgot-password"] }
+          }
+        },
+        {
+          "name": "POST /auth/reset-password",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"<token-from-reset-link>\",\n  \"password\": \"NewSecret123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/reset-password", "host": ["{{baseUrl}}"], "path": ["auth", "reset-password"] }
+          }
+        },
+        {
+          "name": "POST /auth/change-password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oldPassword\": \"Secret123\",\n  \"newPassword\": \"NewSecret456\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/change-password", "host": ["{{baseUrl}}"], "path": ["auth", "change-password"] }
+          }
+        },
+        {
+          "name": "POST /auth/otp/send",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"rakesh@example.com\",\n  \"purpose\": \"LOGIN\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/otp/send", "host": ["{{baseUrl}}"], "path": ["auth", "otp", "send"] }
+          }
+        },
+        {
+          "name": "POST /auth/otp/verify",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"rakesh@example.com\",\n  \"purpose\": \"LOGIN\",\n  \"otp\": \"482913\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/auth/otp/verify", "host": ["{{baseUrl}}"], "path": ["auth", "otp", "verify"] }
+          }
+        },
+        {
+          "name": "GET /auth/me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+          }
+        },
+        {
+          "name": "GET /auth/sessions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/auth/sessions", "host": ["{{baseUrl}}"], "path": ["auth", "sessions"] }
+          }
+        },
+        {
+          "name": "DELETE /auth/sessions/:sessionId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/auth/sessions/:sessionId", "host": ["{{baseUrl}}"], "path": ["auth", "sessions", ":sessionId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "GET /users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?role=&isActive=&search=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "role", "value": "" },
+                { "key": "isActive", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /users",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Anita Sharma\",\n  \"email\": \"anita@example.com\",\n  \"password\": \"Secret123\",\n  \"role\": \"INVENTORY_MANAGER\",\n  \"warehouseId\": \"<warehouseId>\",\n  \"phone\": \"+91 91234 56789\",\n  \"isActive\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/users", "host": ["{{baseUrl}}"], "path": ["users"] }
+          }
+        },
+        {
+          "name": "GET /users/:userId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/users/:userId", "host": ["{{baseUrl}}"], "path": ["users", ":userId"] }
+          }
+        },
+        {
+          "name": "PATCH /users/:userId",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/users/:userId", "host": ["{{baseUrl}}"], "path": ["users", ":userId"] }
+          }
+        },
+        {
+          "name": "DELETE /users/:userId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/users/:userId", "host": ["{{baseUrl}}"], "path": ["users", ":userId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Warehouses",
+      "item": [
+        {
+          "name": "GET /warehouses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/warehouses?type=&status=&search=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["warehouses"],
+              "query": [
+                { "key": "type", "value": "" },
+                { "key": "status", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /warehouses",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mumbai Central Warehouse\",\n  \"type\": \"DISTRIBUTION\",\n  \"status\": \"ACTIVE\",\n  \"description\": \"Primary distribution hub\",\n  \"address\": {\n    \"street\": \"12 MIDC Industrial Area\",\n    \"city\": \"Mumbai\",\n    \"state\": \"Maharashtra\",\n    \"postalCode\": \"400093\",\n    \"country\": \"India\"\n  },\n  \"phone\": \"+91 22 4000 1234\",\n  \"email\": \"mumbai@smartwms.in\",\n  \"managerId\": \"<managerUserId>\",\n  \"capacity\": { \"total\": 5000, \"used\": 1200, \"unit\": \"pallet\" },\n  \"totalBins\": 300,\n  \"isDefault\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/warehouses", "host": ["{{baseUrl}}"], "path": ["warehouses"] }
+          }
+        },
+        {
+          "name": "GET /warehouses/:warehouseId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/warehouses/:warehouseId", "host": ["{{baseUrl}}"], "path": ["warehouses", ":warehouseId"] }
+          }
+        },
+        {
+          "name": "PATCH /warehouses/:warehouseId",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"MAINTENANCE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/warehouses/:warehouseId", "host": ["{{baseUrl}}"], "path": ["warehouses", ":warehouseId"] }
+          }
+        },
+        {
+          "name": "DELETE /warehouses/:warehouseId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/warehouses/:warehouseId", "host": ["{{baseUrl}}"], "path": ["warehouses", ":warehouseId"] }
+          }
+        },
+        {
+          "name": "PATCH /warehouses/:warehouseId/default",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/warehouses/:warehouseId/default", "host": ["{{baseUrl}}"], "path": ["warehouses", ":warehouseId", "default"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "GET /categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories?parentId=&isActive=&search=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories"],
+              "query": [
+                { "key": "parentId", "value": "" },
+                { "key": "isActive", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /categories/tree",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/categories/tree", "host": ["{{baseUrl}}"], "path": ["categories", "tree"] }
+          }
+        },
+        {
+          "name": "POST /categories",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Beverages\",\n  \"code\": \"BEV\",\n  \"description\": \"All beverage products\",\n  \"parentId\": null,\n  \"isActive\": true,\n  \"sortOrder\": 1,\n  \"imageUrl\": \"https://example.com/bev.png\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/categories", "host": ["{{baseUrl}}"], "path": ["categories"] }
+          }
+        },
+        {
+          "name": "GET /categories/:categoryId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/categories/:categoryId", "host": ["{{baseUrl}}"], "path": ["categories", ":categoryId"] }
+          }
+        },
+        {
+          "name": "PATCH /categories/:categoryId",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/categories/:categoryId", "host": ["{{baseUrl}}"], "path": ["categories", ":categoryId"] }
+          }
+        },
+        {
+          "name": "DELETE /categories/:categoryId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/categories/:categoryId", "host": ["{{baseUrl}}"], "path": ["categories", ":categoryId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Brands",
+      "item": [
+        {
+          "name": "GET /brands",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/brands?isActive=&search=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["brands"],
+              "query": [
+                { "key": "isActive", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /brands",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Coca-Cola\",\n  \"code\": \"CC\",\n  \"description\": \"Beverage brand\",\n  \"logoUrl\": \"https://example.com/cc-logo.png\",\n  \"website\": \"https://coca-cola.com\",\n  \"isActive\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/brands", "host": ["{{baseUrl}}"], "path": ["brands"] }
+          }
+        },
+        {
+          "name": "GET /brands/:brandId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/brands/:brandId", "host": ["{{baseUrl}}"], "path": ["brands", ":brandId"] }
+          }
+        },
+        {
+          "name": "PATCH /brands/:brandId",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"website\": \"https://www.coca-cola.com\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/brands/:brandId", "host": ["{{baseUrl}}"], "path": ["brands", ":brandId"] }
+          }
+        },
+        {
+          "name": "DELETE /brands/:brandId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/brands/:brandId", "host": ["{{baseUrl}}"], "path": ["brands", ":brandId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "GET /customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/customers?warehouseId=&isActive=&search=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["customers"],
+              "query": [
+                { "key": "warehouseId", "value": "" },
+                { "key": "isActive", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /customers",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rajesh Traders\",\n  \"email\": \"orders@rajeshtraders.in\",\n  \"company\": \"Rajesh Traders Pvt Ltd\",\n  \"phone\": \"+91 99887 76655\",\n  \"address\": \"45 MG Road\",\n  \"city\": \"Pune\",\n  \"state\": \"Maharashtra\",\n  \"country\": \"India\",\n  \"postalCode\": \"411001\",\n  \"warehouseId\": \"<warehouseId>\",\n  \"isActive\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/customers", "host": ["{{baseUrl}}"], "path": ["customers"] }
+          }
+        },
+        {
+          "name": "GET /customers/:customerId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/customers/:customerId", "host": ["{{baseUrl}}"], "path": ["customers", ":customerId"] }
+          }
+        },
+        {
+          "name": "PATCH /customers/:customerId",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+91 99887 76600\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/customers/:customerId", "host": ["{{baseUrl}}"], "path": ["customers", ":customerId"] }
+          }
+        },
+        {
+          "name": "DELETE /customers/:customerId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/customers/:customerId", "host": ["{{baseUrl}}"], "path": ["customers", ":customerId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Suppliers",
+      "item": [
+        {
+          "name": "GET /suppliers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers?warehouseId=&isActive=&search=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["suppliers"],
+              "query": [
+                { "key": "warehouseId", "value": "" },
+                { "key": "isActive", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /suppliers",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyName\": \"Hindustan Unilever\",\n  \"contactName\": \"Suresh Kumar\",\n  \"email\": \"supply@hul.com\",\n  \"phone\": \"+91 88776 65544\",\n  \"address\": \"1 Corporate Park\",\n  \"city\": \"Mumbai\",\n  \"state\": \"Maharashtra\",\n  \"country\": \"India\",\n  \"postalCode\": \"400001\",\n  \"warehouseId\": \"<warehouseId>\",\n  \"isActive\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/suppliers", "host": ["{{baseUrl}}"], "path": ["suppliers"] }
+          }
+        },
+        {
+          "name": "GET /suppliers/:supplierId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/suppliers/:supplierId", "host": ["{{baseUrl}}"], "path": ["suppliers", ":supplierId"] }
+          }
+        },
+        {
+          "name": "PATCH /suppliers/:supplierId",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+91 88776 65500\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/suppliers/:supplierId", "host": ["{{baseUrl}}"], "path": ["suppliers", ":supplierId"] }
+          }
+        },
+        {
+          "name": "DELETE /suppliers/:supplierId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/suppliers/:supplierId", "host": ["{{baseUrl}}"], "path": ["suppliers", ":supplierId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "GET /products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?categoryId=&brandId=&supplierId=&warehouseId=&isActive=&search=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [
+                { "key": "categoryId", "value": "" },
+                { "key": "brandId", "value": "" },
+                { "key": "supplierId", "value": "" },
+                { "key": "warehouseId", "value": "" },
+                { "key": "isActive", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /products",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Coca-Cola 500ml Bottle\",\n  \"sku\": \"CC-500ML\",\n  \"barcode\": \"8901063050017\",\n  \"description\": \"Chilled ready-to-serve cola\",\n  \"categoryId\": \"<categoryId>\",\n  \"brandId\": \"<brandId>\",\n  \"supplierId\": \"<supplierId>\",\n  \"warehouseId\": \"<warehouseId>\",\n  \"unitType\": \"PIECE\",\n  \"price\": 35,\n  \"cost\": 22,\n  \"isActive\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/products", "host": ["{{baseUrl}}"], "path": ["products"] }
+          }
+        },
+        {
+          "name": "GET /products/:productId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/products/:productId", "host": ["{{baseUrl}}"], "path": ["products", ":productId"] }
+          }
+        },
+        {
+          "name": "PATCH /products/:productId",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 38\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/products/:productId", "host": ["{{baseUrl}}"], "path": ["products", ":productId"] }
+          }
+        },
+        {
+          "name": "DELETE /products/:productId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/products/:productId", "host": ["{{baseUrl}}"], "path": ["products", ":productId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        {
+          "name": "GET /inventory",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/inventory?productId=&warehouseId=&isActive=&search=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["inventory"],
+              "query": [
+                { "key": "productId", "value": "" },
+                { "key": "warehouseId", "value": "" },
+                { "key": "isActive", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /inventory",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"<productId>\",\n  \"warehouseId\": \"<warehouseId>\",\n  \"quantity\": 150,\n  \"reservedQuantity\": 10,\n  \"damagedQuantity\": 2,\n  \"minStock\": 50,\n  \"maxStock\": 500,\n  \"reorderPoint\": 30,\n  \"batchNumber\": \"BATCH-2026-001\",\n  \"lotNumber\": \"LOT-07\",\n  \"expiryDate\": \"2027-06-30T00:00:00.000Z\",\n  \"unitCost\": 22,\n  \"isActive\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/inventory", "host": ["{{baseUrl}}"], "path": ["inventory"] }
+          }
+        },
+        {
+          "name": "GET /inventory/:inventoryId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/inventory/:inventoryId", "host": ["{{baseUrl}}"], "path": ["inventory", ":inventoryId"] }
+          }
+        },
+        {
+          "name": "PATCH /inventory/:inventoryId",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 180,\n  \"unitCost\": 24\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/inventory/:inventoryId", "host": ["{{baseUrl}}"], "path": ["inventory", ":inventoryId"] }
+          }
+        },
+        {
+          "name": "DELETE /inventory/:inventoryId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/inventory/:inventoryId", "host": ["{{baseUrl}}"], "path": ["inventory", ":inventoryId"] }
+          }
+        },
+        {
+          "name": "GET /inventory/movements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/inventory/movements?productId=&warehouseId=&type=&from=&to=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["inventory", "movements"],
+              "query": [
+                { "key": "productId", "value": "" },
+                { "key": "warehouseId", "value": "" },
+                { "key": "type", "value": "" },
+                { "key": "from", "value": "" },
+                { "key": "to", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /inventory/batches",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/inventory/batches?productId=&warehouseId=&status=valid",
+              "host": ["{{baseUrl}}"],
+              "path": ["inventory", "batches"],
+              "query": [
+                { "key": "productId", "value": "" },
+                { "key": "warehouseId", "value": "" },
+                { "key": "status", "value": "valid", "description": "valid | expiring | expired" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /inventory/valuation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/inventory/valuation?productId=&warehouseId=&method=AVERAGE",
+              "host": ["{{baseUrl}}"],
+              "path": ["inventory", "valuation"],
+              "query": [
+                { "key": "productId", "value": "" },
+                { "key": "warehouseId", "value": "" },
+                { "key": "method", "value": "AVERAGE", "description": "FIFO | LIFO | AVERAGE" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Purchase Orders",
+      "item": [
+        {
+          "name": "GET /purchase-orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/purchase-orders?supplierId=&warehouseId=&status=&search=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["purchase-orders"],
+              "query": [
+                { "key": "supplierId", "value": "" },
+                { "key": "warehouseId", "value": "" },
+                { "key": "status", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /purchase-orders",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderNumber\": \"PO-2026-0001\",\n  \"supplierId\": \"<supplierId>\",\n  \"warehouseId\": \"<warehouseId>\",\n  \"items\": [\n    { \"productId\": \"<productId>\", \"quantity\": 200, \"unitPrice\": 22 }\n  ],\n  \"status\": \"APPROVED\",\n  \"expectedArrival\": \"2026-08-15T10:00:00.000Z\",\n  \"notes\": \"Standard restock\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/purchase-orders", "host": ["{{baseUrl}}"], "path": ["purchase-orders"] }
+          }
+        },
+        {
+          "name": "GET /purchase-orders/:purchaseOrderId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/purchase-orders/:purchaseOrderId", "host": ["{{baseUrl}}"], "path": ["purchase-orders", ":purchaseOrderId"] }
+          }
+        },
+        {
+          "name": "PATCH /purchase-orders/:purchaseOrderId (status workflow)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"RECEIVED\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/purchase-orders/:purchaseOrderId", "host": ["{{baseUrl}}"], "path": ["purchase-orders", ":purchaseOrderId"] }
+          }
+        },
+        {
+          "name": "DELETE /purchase-orders/:purchaseOrderId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/purchase-orders/:purchaseOrderId", "host": ["{{baseUrl}}"], "path": ["purchase-orders", ":purchaseOrderId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sales Orders",
+      "item": [
+        {
+          "name": "GET /sales-orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sales-orders?customerId=&warehouseId=&status=&orderNumber=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["sales-orders"],
+              "query": [
+                { "key": "customerId", "value": "" },
+                { "key": "warehouseId", "value": "" },
+                { "key": "status", "value": "" },
+                { "key": "orderNumber", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /sales-orders",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderNumber\": \"SO-2026-0001\",\n  \"customerId\": \"<customerId>\",\n  \"warehouseId\": \"<warehouseId>\",\n  \"items\": [\n    { \"productId\": \"<productId>\", \"quantity\": 20, \"unitPrice\": 35, \"totalPrice\": 700 }\n  ],\n  \"status\": \"CONFIRMED\",\n  \"expectedDelivery\": \"2026-08-10T10:00:00.000Z\",\n  \"notes\": \"Urgent delivery\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/sales-orders", "host": ["{{baseUrl}}"], "path": ["sales-orders"] }
+          }
+        },
+        {
+          "name": "GET /sales-orders/:salesOrderId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/sales-orders/:salesOrderId", "host": ["{{baseUrl}}"], "path": ["sales-orders", ":salesOrderId"] }
+          }
+        },
+        {
+          "name": "PATCH /sales-orders/:salesOrderId (ship/deliver)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SHIPPED\",\n  \"shippedAt\": \"2026-08-05T09:00:00.000Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/sales-orders/:salesOrderId", "host": ["{{baseUrl}}"], "path": ["sales-orders", ":salesOrderId"] }
+          }
+        },
+        {
+          "name": "DELETE /sales-orders/:salesOrderId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/sales-orders/:salesOrderId", "host": ["{{baseUrl}}"], "path": ["sales-orders", ":salesOrderId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Returns",
+      "item": [
+        {
+          "name": "GET /returns",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/returns?salesOrderId=&customerId=&warehouseId=&status=&search=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["returns"],
+              "query": [
+                { "key": "salesOrderId", "value": "" },
+                { "key": "customerId", "value": "" },
+                { "key": "warehouseId", "value": "" },
+                { "key": "status", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /returns",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"returnNumber\": \"RET-2026-0001\",\n  \"salesOrderId\": \"<salesOrderId>\",\n  \"customerId\": \"<customerId>\",\n  \"warehouseId\": \"<warehouseId>\",\n  \"items\": [\n    { \"productId\": \"<productId>\", \"quantity\": 3, \"reason\": \"DAMAGED\", \"notes\": \"Bottles damaged in transit\" }\n  ],\n  \"status\": \"REQUESTED\",\n  \"notes\": \"Received by courier\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/returns", "host": ["{{baseUrl}}"], "path": ["returns"] }
+          }
+        },
+        {
+          "name": "GET /returns/:returnId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/returns/:returnId", "host": ["{{baseUrl}}"], "path": ["returns", ":returnId"] }
+          }
+        },
+        {
+          "name": "PATCH /returns/:returnId (approve/restock)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"RESTOCKED\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/returns/:returnId", "host": ["{{baseUrl}}"], "path": ["returns", ":returnId"] }
+          }
+        },
+        {
+          "name": "DELETE /returns/:returnId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/returns/:returnId", "host": ["{{baseUrl}}"], "path": ["returns", ":returnId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservations",
+      "item": [
+        {
+          "name": "GET /reservations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservations?warehouseId=&customerId=&status=&search=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservations"],
+              "query": [
+                { "key": "warehouseId", "value": "" },
+                { "key": "customerId", "value": "" },
+                { "key": "status", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /reservations",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservationNumber\": \"RES-2026-0001\",\n  \"warehouseId\": \"<warehouseId>\",\n  \"customerId\": \"<customerId>\",\n  \"items\": [\n    { \"productId\": \"<productId>\", \"quantity\": 10, \"notes\": \"Hold for customer pickup\" }\n  ],\n  \"status\": \"ACTIVE\",\n  \"expiresAt\": \"2026-08-07T18:00:00.000Z\",\n  \"notes\": \"Customer will collect Friday\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/reservations", "host": ["{{baseUrl}}"], "path": ["reservations"] }
+          }
+        },
+        {
+          "name": "POST /reservations/expire-overdue",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/reservations/expire-overdue", "host": ["{{baseUrl}}"], "path": ["reservations", "expire-overdue"] }
+          }
+        },
+        {
+          "name": "POST /reservations/:reservationId/release",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/reservations/:reservationId/release", "host": ["{{baseUrl}}"], "path": ["reservations", ":reservationId", "release"] }
+          }
+        },
+        {
+          "name": "GET /reservations/:reservationId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/reservations/:reservationId", "host": ["{{baseUrl}}"], "path": ["reservations", ":reservationId"] }
+          }
+        },
+        {
+          "name": "PATCH /reservations/:reservationId",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expiresAt\": \"2026-08-10T18:00:00.000Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/reservations/:reservationId", "host": ["{{baseUrl}}"], "path": ["reservations", ":reservationId"] }
+          }
+        },
+        {
+          "name": "DELETE /reservations/:reservationId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/reservations/:reservationId", "host": ["{{baseUrl}}"], "path": ["reservations", ":reservationId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Damages",
+      "item": [
+        {
+          "name": "GET /damages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/damages?warehouseId=&search=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["damages"],
+              "query": [
+                { "key": "warehouseId", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /damages",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"damageNumber\": \"DMG-2026-0001\",\n  \"warehouseId\": \"<warehouseId>\",\n  \"items\": [\n    { \"productId\": \"<productId>\", \"quantity\": 2, \"reason\": \"Shelf collapse\", \"notes\": \"Crushed cartons\" }\n  ],\n  \"notes\": \"Reported by shift supervisor\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/damages", "host": ["{{baseUrl}}"], "path": ["damages"] }
+          }
+        },
+        {
+          "name": "GET /damages/:damageId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/damages/:damageId", "host": ["{{baseUrl}}"], "path": ["damages", ":damageId"] }
+          }
+        },
+        {
+          "name": "PATCH /damages/:damageId",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Insurance claim filed\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/damages/:damageId", "host": ["{{baseUrl}}"], "path": ["damages", ":damageId"] }
+          }
+        },
+        {
+          "name": "DELETE /damages/:damageId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/damages/:damageId", "host": ["{{baseUrl}}"], "path": ["damages", ":damageId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transfers",
+      "item": [
+        {
+          "name": "GET /transfers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/transfers?sourceWarehouseId=&destinationWarehouseId=&status=&search=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["transfers"],
+              "query": [
+                { "key": "sourceWarehouseId", "value": "" },
+                { "key": "destinationWarehouseId", "value": "" },
+                { "key": "status", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /transfers",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transferNumber\": \"TR-2026-0001\",\n  \"sourceWarehouseId\": \"<warehouseId>\",\n  \"destinationWarehouseId\": \"<destinationWarehouseId>\",\n  \"items\": [\n    { \"productId\": \"<productId>\", \"quantity\": 50, \"notes\": \"Rebalance stock\" }\n  ],\n  \"status\": \"PENDING\",\n  \"shippedAt\": null,\n  \"receivedAt\": null,\n  \"notes\": \"Move to storage warehouse\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/transfers", "host": ["{{baseUrl}}"], "path": ["transfers"] }
+          }
+        },
+        {
+          "name": "GET /transfers/:transferId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/transfers/:transferId", "host": ["{{baseUrl}}"], "path": ["transfers", ":transferId"] }
+          }
+        },
+        {
+          "name": "PATCH /transfers/:transferId (approve)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APPROVED\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/transfers/:transferId", "host": ["{{baseUrl}}"], "path": ["transfers", ":transferId"] }
+          }
+        },
+        {
+          "name": "PATCH /transfers/:transferId (ship)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_TRANSIT\",\n  \"shippedAt\": \"2026-08-05T08:00:00.000Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/transfers/:transferId", "host": ["{{baseUrl}}"], "path": ["transfers", ":transferId"] }
+          }
+        },
+        {
+          "name": "PATCH /transfers/:transferId (receive)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"RECEIVED\",\n  \"receivedAt\": \"2026-08-06T10:00:00.000Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/transfers/:transferId", "host": ["{{baseUrl}}"], "path": ["transfers", ":transferId"] }
+          }
+        },
+        {
+          "name": "DELETE /transfers/:transferId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/transfers/:transferId", "host": ["{{baseUrl}}"], "path": ["transfers", ":transferId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Adjustments",
+      "item": [
+        {
+          "name": "GET /adjustments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/adjustments?warehouseId=&productId=&status=&type=&search=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["adjustments"],
+              "query": [
+                { "key": "warehouseId", "value": "" },
+                { "key": "productId", "value": "" },
+                { "key": "status", "value": "" },
+                { "key": "type", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /adjustments",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adjustmentNumber\": \"ADJ-2026-0001\",\n  \"warehouseId\": \"<warehouseId>\",\n  \"productId\": \"<productId>\",\n  \"quantity\": 5,\n  \"type\": \"PHYSICAL_COUNT\",\n  \"status\": \"PENDING\",\n  \"reason\": \"Cycle count variance\",\n  \"notes\": \"Counted 155, system showed 150\",\n  \"approvedAt\": null\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/adjustments", "host": ["{{baseUrl}}"], "path": ["adjustments"] }
+          }
+        },
+        {
+          "name": "GET /adjustments/:adjustmentId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/adjustments/:adjustmentId", "host": ["{{baseUrl}}"], "path": ["adjustments", ":adjustmentId"] }
+          }
+        },
+        {
+          "name": "PATCH /adjustments/:adjustmentId (approve)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APPROVED\",\n  \"approvedAt\": \"2026-08-05T09:00:00.000Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/adjustments/:adjustmentId", "host": ["{{baseUrl}}"], "path": ["adjustments", ":adjustmentId"] }
+          }
+        },
+        {
+          "name": "PATCH /adjustments/:adjustmentId (apply)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APPLIED\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/adjustments/:adjustmentId", "host": ["{{baseUrl}}"], "path": ["adjustments", ":adjustmentId"] }
+          }
+        },
+        {
+          "name": "DELETE /adjustments/:adjustmentId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/adjustments/:adjustmentId", "host": ["{{baseUrl}}"], "path": ["adjustments", ":adjustmentId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "GET /notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications?unreadOnly=true&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications"],
+              "query": [
+                { "key": "unreadOnly", "value": "true" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /notifications/mark-all-read",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/notifications/mark-all-read", "host": ["{{baseUrl}}"], "path": ["notifications", "mark-all-read"] }
+          }
+        },
+        {
+          "name": "PATCH /notifications/:notificationId/read",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/notifications/:notificationId/read", "host": ["{{baseUrl}}"], "path": ["notifications", ":notificationId", "read"] }
+          }
+        },
+        {
+          "name": "DELETE /notifications/:notificationId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/notifications/:notificationId", "host": ["{{baseUrl}}"], "path": ["notifications", ":notificationId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "GET /dashboard/overview",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/dashboard/overview", "host": ["{{baseUrl}}"], "path": ["dashboard", "overview"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit Logs",
+      "item": [
+        {
+          "name": "GET /audit-logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/audit-logs?action=&entity=&actorId=&actorEmail=&entityId=&from=&to=&search=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["audit-logs"],
+              "query": [
+                { "key": "action", "value": "" },
+                { "key": "entity", "value": "" },
+                { "key": "actorId", "value": "" },
+                { "key": "actorEmail", "value": "" },
+                { "key": "entityId", "value": "" },
+                { "key": "from", "value": "" },
+                { "key": "to", "value": "" },
+                { "key": "search", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /audit-logs/:auditLogId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/audit-logs/:auditLogId", "host": ["{{baseUrl}}"], "path": ["audit-logs", ":auditLogId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Barcode",
+      "item": [
+        {
+          "name": "POST /barcode/generate (PNG)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": \"8901063050017\",\n  \"format\": \"code128\",\n  \"width\": 300,\n  \"height\": 80,\n  \"includeText\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/barcode/generate", "host": ["{{baseUrl}}"], "path": ["barcode", "generate"] }
+          }
+        },
+        {
+          "name": "POST /barcode/qr (PNG)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": \"https://smartwms.app/product/<productId>\",\n  \"width\": 300,\n  \"margin\": 4\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/barcode/qr", "host": ["{{baseUrl}}"], "path": ["barcode", "qr"] }
+          }
+        },
+        {
+          "name": "GET /barcode/product/:productId (PNG)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/barcode/product/:productId", "host": ["{{baseUrl}}"], "path": ["barcode", "product", ":productId"] }
+          }
+        },
+        {
+          "name": "GET /barcode/product/:productId/qr (PNG)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/barcode/product/:productId/qr", "host": ["{{baseUrl}}"], "path": ["barcode", "product", ":productId", "qr"] }
+          }
+        },
+        {
+          "name": "POST /barcode/validate",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": \"8901063050017\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/barcode/validate", "host": ["{{baseUrl}}"], "path": ["barcode", "validate"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "GET /reports/inventory",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reports/inventory?warehouseId=&categoryId=&status=&format=json",
+              "host": ["{{baseUrl}}"],
+              "path": ["reports", "inventory"],
+              "query": [
+                { "key": "warehouseId", "value": "" },
+                { "key": "categoryId", "value": "" },
+                { "key": "status", "value": "" },
+                { "key": "format", "value": "json", "description": "json | csv | excel | pdf" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /reports/sales",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reports/sales?from=&to=&warehouseId=&status=&format=json",
+              "host": ["{{baseUrl}}"],
+              "path": ["reports", "sales"],
+              "query": [
+                { "key": "from", "value": "" },
+                { "key": "to", "value": "" },
+                { "key": "warehouseId", "value": "" },
+                { "key": "status", "value": "" },
+                { "key": "format", "value": "json" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /reports/purchases",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reports/purchases?from=&to=&supplierId=&warehouseId=&status=&format=json",
+              "host": ["{{baseUrl}}"],
+              "path": ["reports", "purchases"],
+              "query": [
+                { "key": "from", "value": "" },
+                { "key": "to", "value": "" },
+                { "key": "supplierId", "value": "" },
+                { "key": "warehouseId", "value": "" },
+                { "key": "status", "value": "" },
+                { "key": "format", "value": "json" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /reports/stock-movements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reports/stock-movements?warehouseId=&productId=&type=&from=&to=&format=json",
+              "host": ["{{baseUrl}}"],
+              "path": ["reports", "stock-movements"],
+              "query": [
+                { "key": "warehouseId", "value": "" },
+                { "key": "productId", "value": "" },
+                { "key": "type", "value": "" },
+                { "key": "from", "value": "" },
+                { "key": "to", "value": "" },
+                { "key": "format", "value": "json" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /reports/low-stock",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/reports/low-stock", "host": ["{{baseUrl}}"], "path": ["reports", "low-stock"] }
+          }
+        },
+        {
+          "name": "GET /reports/warehouses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/reports/warehouses", "host": ["{{baseUrl}}"], "path": ["reports", "warehouses"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "GET /analytics/overview",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/overview?warehouseId=&from=&to=",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "overview"],
+              "query": [
+                { "key": "warehouseId", "value": "" },
+                { "key": "from", "value": "" },
+                { "key": "to", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /analytics/sales-trend",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/sales-trend?warehouseId=&from=&to=&period=month",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "sales-trend"],
+              "query": [
+                { "key": "warehouseId", "value": "" },
+                { "key": "from", "value": "" },
+                { "key": "to", "value": "" },
+                { "key": "period", "value": "month", "description": "day | week | month" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /analytics/top-products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/top-products?warehouseId=&from=&to=&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "top-products"],
+              "query": [
+                { "key": "warehouseId", "value": "" },
+                { "key": "from", "value": "" },
+                { "key": "to", "value": "" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /analytics/order-status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/order-status?warehouseId=&from=&to=",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "order-status"],
+              "query": [
+                { "key": "warehouseId", "value": "" },
+                { "key": "from", "value": "" },
+                { "key": "to", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /analytics/warehouse-performance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/analytics/warehouse-performance", "host": ["{{baseUrl}}"], "path": ["analytics", "warehouse-performance"] }
+          }
+        },
+        {
+          "name": "GET /analytics/inventory-valuation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/analytics/inventory-valuation", "host": ["{{baseUrl}}"], "path": ["analytics", "inventory-valuation"] }
+          }
+        },
+        {
+          "name": "GET /analytics/dead-stock",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/dead-stock?days=90&warehouseId=",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "dead-stock"],
+              "query": [
+                { "key": "days", "value": "90" },
+                { "key": "warehouseId", "value": "" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "item": [
+        {
+          "name": "GET /settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/settings?group=&includeSecrets=",
+              "host": ["{{baseUrl}}"],
+              "path": ["settings"],
+              "query": [
+                { "key": "group", "value": "" },
+                { "key": "includeSecrets", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /settings",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"company.name\",\n  \"group\": \"general\",\n  \"value\": \"SmartWMS Pvt Ltd\",\n  \"label\": \"Company Name\",\n  \"description\": \"Shown on documents\",\n  \"isSecret\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/settings", "host": ["{{baseUrl}}"], "path": ["settings"] }
+          }
+        },
+        {
+          "name": "GET /settings/key/:key",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/settings/key/:key", "host": ["{{baseUrl}}"], "path": ["settings", "key", ":key"] }
+          }
+        },
+        {
+          "name": "GET /settings/group/:group",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/settings/group/:group", "host": ["{{baseUrl}}"], "path": ["settings", "group", ":group"] }
+          }
+        },
+        {
+          "name": "PATCH /settings/:settingId",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"value\": \"SmartWMS India Pvt Ltd\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/settings/:settingId", "host": ["{{baseUrl}}"], "path": ["settings", ":settingId"] }
+          }
+        },
+        {
+          "name": "DELETE /settings/:settingId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/settings/:settingId", "host": ["{{baseUrl}}"], "path": ["settings", ":settingId"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Uploads",
+      "item": [
+        {
+          "name": "POST /uploads/single",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": [] },
+                { "key": "purpose", "value": "invoice", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/uploads/single", "host": ["{{baseUrl}}"], "path": ["uploads", "single"] }
+          }
+        },
+        {
+          "name": "POST /uploads/multiple",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "files", "type": "file", "src": [] },
+                { "key": "purpose", "value": "documents", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/uploads/multiple", "host": ["{{baseUrl}}"], "path": ["uploads", "multiple"] }
+          }
+        },
+        {
+          "name": "GET /uploads",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/uploads?purpose=&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["uploads"],
+              "query": [
+                { "key": "purpose", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /uploads/:uploadId/download",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/uploads/:uploadId/download", "host": ["{{baseUrl}}"], "path": ["uploads", ":uploadId", "download"] }
+          }
+        },
+        {
+          "name": "DELETE /uploads/:uploadId",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/uploads/:uploadId", "host": ["{{baseUrl}}"], "path": ["uploads", ":uploadId"] }
+          }
+        }
+      ]
+    }
+  ]
+}
